@@ -174,6 +174,34 @@ Comment(
 
 ## 🛠️ Como Usar
 
+### Configuração de Templates Django
+
+O projeto já está preparado para usar Django Templates com:
+
+- diretório global em `templates/` (ex.: página inicial e template base)
+- templates por app em `blog/templates/blog/`
+- herança de layout via `templates/base.html`
+- resolução automática de templates de apps com `APP_DIRS = True`
+
+Templates principais:
+
+- `templates/base.html` - layout base compartilhado
+- `templates/home.html` - página inicial
+- `blog/templates/blog/post_list.html` - listagem de posts
+- `blog/templates/blog/post_detail.html` - detalhe de post
+
+Exemplo de herança:
+
+```django
+{% extends 'base.html' %}
+
+{% block title %}Minha Página{% endblock %}
+
+{% block content %}
+  <h1>Conteúdo da página</h1>
+{% endblock %}
+```
+
 ### Usando o Admin Dashboard
 
 1. Acesse: http://127.0.0.1:8000/admin/
