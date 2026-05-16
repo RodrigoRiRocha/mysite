@@ -5,6 +5,14 @@ Django==6.0.3
 asgiref==3.11.1
 sqlparse==0.5.5
 
+# Async HTTP client — usado nas async views para chamadas não-bloqueantes a APIs externas.
+# httpx.AsyncClient libera o event loop durante a requisição, permitindo que outras
+# coroutines (queries ao banco, outras views) progridam em paralelo.
+httpx==0.28.1
+
+# ASGI server — necessário para rodar com suporte total a async (substitui o runserver em produção)
+# uvicorn[standard]==0.34.0
+
 # Environment variable management
 python-dotenv==1.2.2
 

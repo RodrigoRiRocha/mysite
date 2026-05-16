@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center">
+            <h2>Async Timer</h2>
+            <p class="text-muted">Tempo de execução da view assíncrona</p>
+
+            <div class="card mt-4 shadow-sm">
+                <div class="card-body">
+                    <h1 class="display-4 text-primary">{{ elapsed_ms }} ms</h1>
+                    <p class="text-secondary mt-2">
+                        Inclui o tempo de <code>await asyncio.sleep(0.1)</code>
+                        simulando I/O assíncrono.
+                    </p>
+                </div>
+            </div>
+
+            <a href="{% url 'async_timer' %}" class="btn btn-outline-primary mt-4">
+                Recarregar
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock content %}
